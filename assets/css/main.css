@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #7B3CFD;
+  --brand-secondary: #3C1590;
+  --cta-gradient: linear-gradient(135deg, #FF6B2C, #FF2D78);
+  --page-bg: #F8F7FB;
+  --text-primary: #4A4358;
+  --text-heading: #0F0B1A;
+  --text-secondary: #7A7489;
+  --border-default: #D8D4E2;
+  --border-light: #EFEDF4;
+}
+
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-neutral-50 text-neutral-700 font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-neutral-950;
+  }
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #7B3CFD, #FF2D78);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-cta {
+    @apply bg-gradient-cta text-white font-semibold rounded-lg shadow-cta
+           transition-all duration-200 ease-out;
+  }
+
+  .btn-cta:hover {
+    filter: brightness(1.08);
+    @apply -translate-y-0.5 shadow-cta-hover;
+  }
+
+  .btn-cta:active {
+    filter: brightness(0.95);
+    @apply translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-[1.5px] border-purple-500 text-purple-500
+           font-semibold rounded-lg transition-all duration-200;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-purple-50 border-purple-600 text-purple-600;
+  }
+
+  .pill-tag {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-medium
+           bg-[rgba(123,60,253,0.08)] border border-[rgba(123,60,253,0.15)] text-purple-500;
+  }
+
+  .pill-tag-dark {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-medium
+           bg-[rgba(123,60,253,0.15)] border border-[rgba(123,60,253,0.25)] text-purple-300;
+  }
+
+  /* Scrollbar hide */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll animation base states */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate-card {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-animate-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-animate,
+  .scroll-animate-card {
+    transition: opacity 0.3s ease !important;
+    transform: none !important;
+  }
+
+  .scroll-animate.visible,
+  .scroll-animate-card.visible {
+    transform: none !important;
+  }
+}
