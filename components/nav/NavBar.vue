@@ -55,7 +55,7 @@
       <div class="hidden lg:flex items-center gap-6">
         <NuxtLink to="/blog" class="nav-link">Blog</NuxtLink>
         <NuxtLink to="/auth/login" class="nav-link">Sign In</NuxtLink>
-        <NuxtLink to="/create" class="btn-cta px-6 py-2.5 text-sm">
+        <NuxtLink to="/create" class="btn-cta px-6 py-2.5 text-sm font-bold rounded-md">
           ✨ Start Creating
         </NuxtLink>
       </div>
@@ -68,6 +68,9 @@
       </button>
     </nav>
 
+    <!-- Scroll Progress Line -->
+    <div class="absolute bottom-0 left-0 h-[2px] bg-accent transition-none" :style="{ width: scrollProgress + '%' }" />
+
     <!-- Mobile Sidebar -->
     <NavMobile :open="mobileOpen" @close="mobileOpen = false" />
   </header>
@@ -77,6 +80,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const scrolled = ref(false)
+const scrollProgress = ref(0)
 const activeDropdown = ref<string | null>(null)
 const mobileOpen = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
@@ -97,6 +101,9 @@ function scheduleClose(_name: string) {
 
 function handleScroll() {
   scrolled.value = window.scrollY > 10
+  // Calculate scroll progress
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0
 }
 
 onMounted(() => {
@@ -114,5 +121,6 @@ onUnmounted(() => {
 }
 .nav-link-active {
   @apply text-purple-500;
+  box-shadow: inset 0 -2px 0 0 currentColor;
 }
 </style>

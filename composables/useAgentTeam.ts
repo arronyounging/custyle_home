@@ -7,6 +7,7 @@ export interface AgentCard {
   tag: string
   avatarBg: string
   isLeader: boolean
+  catchphrase: string
 }
 
 export function useAgentTeam() {
@@ -18,8 +19,9 @@ export function useAgentTeam() {
       role: 'Creative Director',
       description: 'Leads the team. Understands your vibe and orchestrates the entire design process.',
       tag: '🎨 Team Lead',
-      avatarBg: 'linear-gradient(135deg, #2D1260, #3C1590)',
+      avatarBg: 'linear-gradient(135deg, #7E45F2, #3A1590)',
       isLeader: true,
+      catchphrase: 'Tell me your vibe! ✨',
     },
     {
       id: '2',
@@ -30,6 +32,7 @@ export function useAgentTeam() {
       tag: '✏️ Ideation',
       avatarBg: 'rgba(99, 179, 237, 0.12)',
       isLeader: false,
+      catchphrase: '4 options in 30s? Easy. ✏️',
     },
     {
       id: '3',
@@ -40,6 +43,7 @@ export function useAgentTeam() {
       tag: '🌈 Color Expert',
       avatarBg: 'rgba(236, 72, 153, 0.10)',
       isLeader: false,
+      catchphrase: 'Let me make those colors pop! 🌈',
     },
     {
       id: '4',
@@ -50,6 +54,7 @@ export function useAgentTeam() {
       tag: '👕 Product Mockup',
       avatarBg: 'rgba(245, 158, 11, 0.10)',
       isLeader: false,
+      catchphrase: 'See it on the product! 👕',
     },
     {
       id: '5',
@@ -60,6 +65,7 @@ export function useAgentTeam() {
       tag: '👤 Virtual Fitting',
       avatarBg: 'rgba(168, 85, 247, 0.12)',
       isLeader: false,
+      catchphrase: 'Wanna see how it looks? 👀',
     },
     {
       id: '6',
@@ -70,6 +76,7 @@ export function useAgentTeam() {
       tag: '🖨️ Print-Ready',
       avatarBg: 'rgba(34, 197, 94, 0.10)',
       isLeader: false,
+      catchphrase: 'Print-perfect, guaranteed! 🖨️',
     },
     {
       id: '7',
@@ -80,6 +87,7 @@ export function useAgentTeam() {
       tag: '📦 Global Shipping',
       avatarBg: 'rgba(59, 130, 246, 0.12)',
       isLeader: false,
+      catchphrase: 'Shipped worldwide! 📦',
     },
     {
       id: '8',
@@ -90,6 +98,7 @@ export function useAgentTeam() {
       tag: '🔄 Remix & Adapt',
       avatarBg: 'rgba(249, 115, 22, 0.10)',
       isLeader: false,
+      catchphrase: 'Let me remix that for you! 🔄',
     },
     {
       id: '9',
@@ -100,6 +109,7 @@ export function useAgentTeam() {
       tag: '🔥 Trend-Aware',
       avatarBg: 'rgba(236, 72, 153, 0.12)',
       isLeader: false,
+      catchphrase: "This is trending rn! 🔥",
     },
   ]
 

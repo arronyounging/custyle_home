@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-neutral-50 py-20">
+  <section class="bg-neutral-50 py-20 relative overflow-hidden transition-colors duration-800" :style="ambientStyle">
     <div class="max-w-[1200px] mx-auto px-6">
       <!-- Section Header -->
       <SectionHeader
@@ -58,15 +58,36 @@
         />
       </div>
     </div>
+
+    <!-- Scene ambient glow -->
+    <div
+      class="absolute inset-0 pointer-events-none transition-opacity duration-800"
+      :style="{ background: `radial-gradient(ellipse 80% 60% at 50% 50%, ${currentAccentColor}, transparent 70%)`, opacity: 0.04 }"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const { scenes } = useScenes()
 const trackRef = ref<HTMLElement | null>(null)
 const currentIndex = ref(0)
+
+const sceneAccentColors = [
+  'rgba(245, 158, 11, 0.6)',   // Pet Merch — warm orange
+  'rgba(239, 68, 68, 0.5)',    // Text & Memes — high contrast
+  'rgba(30, 58, 138, 0.5)',    // Logo & Teams — navy
+  'rgba(180, 142, 255, 0.5)',  // Photo & Art — warm gallery
+  'rgba(168, 85, 247, 0.6)',   // Anime & Avatars — dream purple
+  'rgba(212, 175, 55, 0.5)',   // Style Dupe — gold
+]
+
+const currentAccentColor = computed(() => {
+  return sceneAccentColors[currentIndex.value] || sceneAccentColors[0]
+})
+
+const ambientStyle = computed(() => ({}))
 
 function onScroll() {
   if (!trackRef.value) return

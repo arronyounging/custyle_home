@@ -2,7 +2,7 @@
   <section v-if="partners.length >= 2" class="bg-neutral-50 py-12">
     <div class="max-w-[1200px] mx-auto px-6 text-center">
       <p class="text-sm font-medium text-neutral-400 tracking-wider uppercase mb-8 scroll-animate">
-        Trusted Partners
+        POWERED BY
       </p>
       <div class="flex items-center justify-center gap-12 md:gap-16">
         <div

@@ -1,5 +1,5 @@
 <template>
-  <div class="group bg-white rounded-xl border border-neutral-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer">
+  <div class="group bg-white rounded-xl shadow-card-dark hover:shadow-card-dark-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer">
     <!-- Image area -->
     <div class="relative overflow-hidden">
       <!-- Placeholder image -->
@@ -19,9 +19,14 @@
         {{ categoryLabel }}
       </span>
 
+      <!-- Speed Badge -->
+      <span v-if="product.creationTimeSeconds" class="absolute bottom-3 left-3 px-2 py-0.5 rounded text-[11px] font-medium text-white bg-black/50 backdrop-blur-sm">
+        ⚡ {{ product.creationTimeSeconds }}s
+      </span>
+
       <!-- Remix button -->
       <NuxtLink
-        :to="`/create?remix=${product.designId}`"
+        :to="`/create?remix=${product.designId}&source=shop-remix`"
         class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-purple-500 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hover:bg-purple-50"
         @click.stop
       >
@@ -32,7 +37,7 @@
     <!-- Info area -->
     <div class="p-4">
       <h4 class="text-[15px] font-semibold text-neutral-950 line-clamp-2">{{ product.name }}</h4>
-      <p class="text-[13px] text-purple-500 mt-1">@{{ product.creatorUsername }}</p>
+      <p class="text-[13px] text-purple-500 mt-1 hover:underline">@{{ product.creatorUsername }}</p>
       <div class="flex items-center justify-between mt-2">
         <p class="text-sm">
           <span class="text-neutral-500 font-normal">From </span>

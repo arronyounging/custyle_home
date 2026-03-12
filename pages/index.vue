@@ -3,32 +3,53 @@
     <!-- ① Hero Section (Dark) -->
     <HeroSection />
 
+    <!-- SVG Wave: Dark → Light -->
+    <SvgWave fill-color="#F8F7FB" class="-mt-1 bg-neutral-950" />
+
     <!-- ② Core Capabilities (Light) -->
     <CapabilitiesSection />
 
-    <!-- ③ Category + Product Masonry Grid (Light) -->
+    <!-- SVG Wave: Light → Dark -->
+    <SvgWave fill-color="#13101E" class="-mt-1 bg-neutral-50" />
+
+    <!-- ④ Category + Product Masonry Grid (Dark) -->
     <ShopSection />
 
-    <!-- ④ Scene Carousel (Light) -->
+    <!-- SVG Wave: Dark → Light -->
+    <SvgWave fill-color="#F8F7FB" class="-mt-1 bg-dark-bg" />
+
+    <!-- ⑤ Scene Carousel (Light) -->
     <SceneCarousel />
 
-    <!-- ⑤ AI Design Team (Dark) -->
+    <!-- SVG Wave: Light → Dark -->
+    <SvgWave fill-color="#13101E" class="-mt-1 bg-neutral-50" />
+
+    <!-- ⑥ AI Design Team (Dark) -->
     <TeamSection />
 
-    <!-- ⑥ Testimonials (Light) - hidden if no data -->
+    <!-- SVG Wave: Dark → Light -->
+    <SvgWave fill-color="#F8F7FB" class="-mt-1 bg-dark-bg" />
+
+    <!-- ⑦ Testimonials (Light) - hidden if no data -->
     <TestimonialsSection />
 
-    <!-- ⑦ Partner Logos (Light) -->
+    <!-- ⑧ Partner Logos (Light) -->
     <PartnersSection />
 
-    <!-- ⑧ FAQ (Light) -->
+    <!-- ⑨ FAQ (Light) -->
     <FaqSection />
 
-    <!-- ⑨ Final CTA (Dark) -->
+    <!-- SVG Wave: Light → Dark -->
+    <SvgWave fill-color="#13101E" class="-mt-1 bg-neutral-50" />
+
+    <!-- ⑩ Final CTA (Dark) -->
     <FinalCta />
 
-    <!-- ⑩ Footer (Dark) -->
+    <!-- ⑪ Footer (Dark) — no wave, natural continuation -->
     <FooterSection />
+
+    <!-- Vibbi Floating Companion -->
+    <VibbiFloat />
   </div>
 </template>
 

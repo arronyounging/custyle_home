@@ -1,21 +1,30 @@
 <template>
-  <section class="bg-neutral-50 py-20">
+  <section class="bg-dark-bg py-20 relative">
     <div class="max-w-[1200px] mx-auto px-6">
-      <!-- Section Header -->
+      <!-- Section Header (Dark) -->
       <SectionHeader
         pill="🔥 What's Trending"
-        subtitle="Real designs by real creators. Get inspired, remix, or start your own."
+        subtitle="Real designs by real creators."
         subtitle-max-width="560px"
+        dark
       >
         <template #title>
-          Made with <span class="text-purple-500">Custyle</span>
+          Made with <span class="text-accent">Custyle</span>
         </template>
       </SectionHeader>
 
-      <!-- Category Tabs -->
+      <!-- Live Counter -->
+      <div class="scroll-animate text-center -mt-6 mb-10" data-delay="0.2">
+        <p class="text-sm text-[rgba(203,255,0,0.6)]">
+          ⚡ <span ref="designCountRef">1,247</span> designs today · 🌍 89 countries · ⏱️ Avg 32s
+        </p>
+      </div>
+
+      <!-- Category Tabs (Dark) -->
       <CategoryTabs
         :categories="categories"
         :active-category="activeCategory"
+        dark
         @select="selectCategory"
       />
 
@@ -34,19 +43,19 @@
       <div class="text-center mt-10">
         <button
           v-if="hasMore"
-          class="btn-secondary px-8 py-3 text-sm"
+          class="btn-secondary-dark px-8 py-3 text-sm rounded-md"
           :disabled="loading"
           @click="loadMore"
         >
           {{ loading ? 'Loading...' : 'Load More Designs' }}
         </button>
-        <p v-else class="text-neutral-400 text-sm">That's all for now!</p>
+        <p v-else class="text-white/30 text-sm">That's all for now!</p>
       </div>
 
       <!-- Bottom CTAs -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-16">
         <CTAButton to="/create">✨ Start Your Own Design</CTAButton>
-        <CTAButton to="/products" variant="secondary">Browse All Products →</CTAButton>
+        <CTAButton to="/products" variant="secondary-dark">Browse All Products →</CTAButton>
       </div>
     </div>
   </section>

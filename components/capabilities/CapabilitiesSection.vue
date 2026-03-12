@@ -1,12 +1,9 @@
 <template>
   <section class="bg-neutral-50 relative">
-    <!-- Hero to section transition -->
-    <div class="h-[60px] -mt-[60px] relative z-10" style="background: linear-gradient(to bottom, #0F0B1A, #F8F7FB)" />
-
     <div class="max-w-[1200px] mx-auto px-6 py-20">
       <!-- Section Header -->
       <SectionHeader
-        pill="How It Works"
+        pill="⚡ How It Works"
         subtitle="No design tools. No minimum orders. Just your creativity and AI."
         subtitle-max-width="560px"
       >
@@ -14,6 +11,16 @@
           From Idea to Merch <span class="text-purple-500">in Minutes</span>
         </template>
       </SectionHeader>
+
+      <!-- Micro-Comparison Bar -->
+      <div class="scroll-animate max-w-[640px] mx-auto mb-16 space-y-2 text-sm" data-delay="0.2">
+        <p class="text-neutral-400 line-through">
+          🐌 The old way: Photoshop → Export → Upload → Mockup → Hope
+        </p>
+        <p class="text-purple-500 font-semibold">
+          ⚡ Custyle: Describe it → AI designs → Try on → Ship
+        </p>
+      </div>
 
       <!-- Block 1: Chat to Create -->
       <CapabilityBlock

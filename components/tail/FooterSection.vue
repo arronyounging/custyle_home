@@ -1,7 +1,7 @@
 <template>
-  <footer class="bg-neutral-900">
+  <footer class="bg-dark-bg">
     <div class="max-w-[1200px] mx-auto px-6 pt-16 pb-8">
-      <!-- Links Grid -->
+      <!-- Links Grid — 6 columns -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6">
         <!-- Brand Column -->
         <div class="col-span-2 md:col-span-3 lg:col-span-1 mb-4 lg:mb-0">
@@ -30,7 +30,7 @@
 
       <!-- Divider -->
       <div class="border-t border-white/[0.08] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <p class="text-[13px] text-white/35">© 2026 Custyle. All rights reserved.</p>
+        <p class="text-[13px] text-white/35">&copy; 2026 Custyle. All rights reserved.</p>
         <p class="text-[13px] text-white/35">Made with ❤️ for creators · Powered by AI</p>
       </div>
     </div>
@@ -61,8 +61,8 @@ const footerColumns = [
   {
     title: 'AI Tools',
     links: [
-      { label: 'Background Remover', url: '/ai-tools/background-remover' },
-      { label: 'Image Upscaler', url: '/ai-tools/image-upscaler' },
+      { label: 'BG Remover', url: '/ai-tools/background-remover' },
+      { label: 'Upscaler', url: '/ai-tools/image-upscaler' },
       { label: 'AI Avatars', url: '/ai-tools/ai-avatars' },
       { label: 'All AI Tools', url: '/ai-tools' },
     ],

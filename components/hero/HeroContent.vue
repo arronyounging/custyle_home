@@ -11,7 +11,7 @@
       style="animation-delay: 0.4s; letter-spacing: -0.02em"
     >
       <span class="block text-[40px] md:text-[56px] lg:text-[72px]">
-        Your Vibe, <span class="text-gradient-accent">Made Real</span>
+        Your Vibe, <span class="text-accent">Made Real</span>
       </span>
     </h1>
 
@@ -49,8 +49,8 @@ const { scenes } = useScenes()
   background: rgba(255, 255, 255, 0.08);
 }
 .scene-pill:hover {
-  background: rgba(123, 60, 253, 0.2);
-  border-color: rgba(123, 60, 253, 0.4);
+  background: rgba(126, 69, 242, 0.2);
+  border-color: rgba(126, 69, 242, 0.4);
   @apply text-white -translate-y-0.5;
 }
 

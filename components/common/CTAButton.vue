@@ -11,7 +11,7 @@
 import { computed } from 'vue'
 
 const props = defineProps<{
-  variant?: 'primary' | 'secondary' | 'white'
+  variant?: 'primary' | 'secondary' | 'secondary-dark' | 'white'
   to?: string
   disabled?: boolean
   fullWidth?: boolean
@@ -21,7 +21,7 @@ const props = defineProps<{
 defineEmits(['click'])
 
 const buttonClasses = computed(() => {
-  const base = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 ease-out cursor-pointer'
+  const base = 'inline-flex items-center justify-center font-bold rounded-md transition-all duration-200 ease-out cursor-pointer'
   const sizes = {
     sm: 'px-5 py-2 text-sm',
     md: 'px-7 py-3 text-[15px]',
@@ -30,6 +30,7 @@ const buttonClasses = computed(() => {
   const variants = {
     primary: 'btn-cta',
     secondary: 'btn-secondary',
+    'secondary-dark': 'btn-secondary-dark',
     white: 'bg-white text-purple-500 hover:bg-purple-50 hover:text-purple-600',
   }
   const size = sizes[props.size || 'md']

@@ -32,14 +32,14 @@
         </button>
       </div>
 
-      <!-- Send button -->
+      <!-- Send button — Electric Lime -->
       <button
-        class="w-9 h-9 rounded-full bg-gradient-cta flex items-center justify-center transition-all duration-200 shrink-0"
-        :class="inputText.trim() ? 'opacity-100 hover:scale-105 cursor-pointer' : 'opacity-40 cursor-not-allowed'"
+        class="w-9 h-9 rounded-full bg-accent flex items-center justify-center transition-all duration-200 shrink-0"
+        :class="inputText.trim() ? 'opacity-100 hover:scale-105 hover:bg-accent-hover cursor-pointer' : 'opacity-40 cursor-not-allowed'"
         :disabled="!inputText.trim()"
         @click="handleSubmit"
       >
-        <svg class="w-[18px] h-[18px] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-[18px] h-[18px] text-neutral-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
         </svg>
       </button>
@@ -72,6 +72,7 @@ function handleSubmit() {
   const params = new URLSearchParams({
     prompt: inputText.value.trim(),
     product: selectedCategory.value,
+    source: 'hero',
   })
   navigateTo(`/create?${params.toString()}`)
 }

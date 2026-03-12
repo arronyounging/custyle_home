@@ -3,9 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --brand-primary: #7B3CFD;
-  --brand-secondary: #3C1590;
-  --cta-gradient: linear-gradient(135deg, #FF6B2C, #FF2D78);
+  --brand-primary: #7E45F2;
+  --brand-secondary: #3A1590;
+  --accent: #CBFF00;
+  --accent-hover: #D8FF33;
+  --accent-active: #B5E600;
+  --accent-text: #0F0B1A;
+  --dark-bg: #13101E;
+  --dark-card: #1E1A2E;
   --page-bg: #F8F7FB;
   --text-primary: #4A4358;
   --text-heading: #0F0B1A;
@@ -29,45 +34,47 @@
 
 /* Custom utility classes */
 @layer utilities {
-  .text-gradient-accent {
-    background: linear-gradient(135deg, #7B3CFD, #FF2D78);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
   .btn-cta {
-    @apply bg-gradient-cta text-white font-semibold rounded-lg shadow-cta
+    @apply bg-accent text-neutral-950 font-bold rounded-md
            transition-all duration-200 ease-out;
+    box-shadow: 0 4px 20px rgba(203,255,0,0.3);
   }
 
   .btn-cta:hover {
-    filter: brightness(1.08);
-    @apply -translate-y-0.5 shadow-cta-hover;
+    @apply bg-accent-hover -translate-y-0.5;
+    box-shadow: 0 6px 24px rgba(203,255,0,0.4);
   }
 
   .btn-cta:active {
-    filter: brightness(0.95);
-    @apply translate-y-0;
+    @apply bg-accent-active translate-y-0;
   }
 
   .btn-secondary {
     @apply bg-transparent border-[1.5px] border-purple-500 text-purple-500
-           font-semibold rounded-lg transition-all duration-200;
+           font-semibold rounded-md transition-all duration-200;
   }
 
   .btn-secondary:hover {
     @apply bg-purple-50 border-purple-600 text-purple-600;
   }
 
+  .btn-secondary-dark {
+    @apply bg-transparent border-[1.5px] border-[rgba(255,255,255,0.2)] text-[rgba(255,255,255,0.7)]
+           font-semibold rounded-md transition-all duration-200;
+  }
+
+  .btn-secondary-dark:hover {
+    @apply border-purple-500 text-white;
+  }
+
   .pill-tag {
     @apply inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-medium
-           bg-[rgba(123,60,253,0.08)] border border-[rgba(123,60,253,0.15)] text-purple-500;
+           bg-[rgba(126,69,242,0.08)] border border-[rgba(126,69,242,0.15)] text-purple-500;
   }
 
   .pill-tag-dark {
     @apply inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-medium
-           bg-[rgba(123,60,253,0.15)] border border-[rgba(123,60,253,0.25)] text-purple-300;
+           bg-[rgba(126,69,242,0.15)] border border-[rgba(126,69,242,0.25)] text-purple-300;
   }
 
   /* Scrollbar hide */
@@ -78,6 +85,18 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Noise texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: url('/textures/noise-64.png') repeat;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
 }
 
 /* Scroll animation base states */
