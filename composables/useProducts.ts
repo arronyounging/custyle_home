@@ -18,12 +18,22 @@ export type CategorySlug =
   | 'all'
   | 't-shirts'
   | 'hoodies'
-  | 'mugs'
-  | 'phone-cases'
+  | 'sweatshirts'
+  | 'long-sleeve-tees'
+  | 'tank-tops'
+  | 'crop-tops'
+  | 'shorts'
+  | 'sweatpants'
   | 'tote-bags'
-  | 'art-prints'
-  | 'stickers'
-  | 'greeting-cards'
+  | 'hats'
+  | 'phone-cases'
+  | 'mouse-pads'
+  | 'mugs'
+  | 'tumblers'
+  | 'wall-art'
+  | 'candles'
+  | 'jigsaw-puzzles'
+  | 'playing-cards'
 
 export interface CategoryTab {
   slug: CategorySlug
@@ -33,15 +43,25 @@ export interface CategoryTab {
 
 export function useProducts() {
   const categories: CategoryTab[] = [
-    { slug: 'all', label: 'All', emoji: '✨' },
+    { slug: 'all', label: 'All' },
     { slug: 't-shirts', label: 'T-Shirts' },
     { slug: 'hoodies', label: 'Hoodies' },
-    { slug: 'mugs', label: 'Mugs' },
-    { slug: 'phone-cases', label: 'Phone Cases' },
+    { slug: 'sweatshirts', label: 'Sweatshirts' },
+    { slug: 'long-sleeve-tees', label: 'Long Sleeve Tees' },
+    { slug: 'tank-tops', label: 'Tank Tops' },
+    { slug: 'crop-tops', label: 'Crop Tops' },
+    { slug: 'shorts', label: 'Shorts' },
+    { slug: 'sweatpants', label: 'Sweatpants' },
     { slug: 'tote-bags', label: 'Tote Bags' },
-    { slug: 'art-prints', label: 'Art Prints' },
-    { slug: 'stickers', label: 'Stickers' },
-    { slug: 'greeting-cards', label: 'Greeting Cards' },
+    { slug: 'hats', label: 'Hats' },
+    { slug: 'phone-cases', label: 'Phone Cases' },
+    { slug: 'mouse-pads', label: 'Mouse Pads' },
+    { slug: 'mugs', label: 'Mugs' },
+    { slug: 'tumblers', label: 'Tumblers' },
+    { slug: 'wall-art', label: 'Wall Art' },
+    { slug: 'candles', label: 'Candles' },
+    { slug: 'jigsaw-puzzles', label: 'Jigsaw Puzzles' },
+    { slug: 'playing-cards', label: 'Playing Cards' },
   ]
 
   const mockProducts: ProductCard[] = [

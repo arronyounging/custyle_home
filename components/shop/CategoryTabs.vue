@@ -8,9 +8,7 @@
         :class="getTabClasses(cat.slug)"
         @click="$emit('select', cat.slug)"
       >
-        <!-- Thumbnail placeholder or emoji -->
-        <span v-if="cat.emoji" class="text-lg">{{ cat.emoji }}</span>
-        <div v-else class="w-8 h-8 rounded-[10px] bg-neutral-100 shrink-0" />
+        <CategoryIcon :category="cat.slug" :size="18" />
         <span>{{ cat.label }}</span>
       </button>
     </div>
